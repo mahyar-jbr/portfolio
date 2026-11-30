@@ -26,6 +26,7 @@ const STATUS_GLYPH: Record<ProjectStatus['kind'], GlyphName> = {
   research: 'flask',
   hackathon: 'timer',
   held: 'lock',
+  paused: 'pause',
 };
 
 /**

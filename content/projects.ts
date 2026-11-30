@@ -361,7 +361,7 @@ const maridian: CaseStudyProject = {
   // source: git log, first commit 4b28ece 2026-05-25, last b65cfcf 2026-05-29
   year: '2026',
   // source: git log 2026-05-25 to 2026-05-29; CONTRIBUTORS.md:3 "built in five days"
-  status: { label: 'Built in 5 days', kind: 'hackathon' },
+  status: { label: 'Built in five days', kind: 'hackathon' },
   // source: api/agents/orchestrator.py:3 (the six agents); front/line-portal.html (the line operator portal)
   cardLine: 'Six agents triaging defects on a bakery line',
   facts: [
@@ -679,7 +679,7 @@ const moneymind: SoonProject = {
   page: 'none',
   order: 2,
   year: '2026',
-  status: { label: 'Coming soon', kind: 'soon' },
+  status: { label: 'Paused', kind: 'paused' },
   cardLine: 'An AI money coach',
   // Mahyar's clip (a-gator-desk.mp4), cut to a 3.9s loop that ends where it starts.
   video: {
@@ -734,7 +734,7 @@ const landline: CaseStudyProject = {
   status: { label: 'Georgian Build North finalist', kind: 'hackathon' },
   // The product's own line, under its panel in every screenshot. The brief's "Calls listing agents for
   // Toronto renters" is nearly Realest's card line, and the two cards sit side by side.
-  cardLine: 'Toronto rentals, checked by phone',
+  cardLine: '3rd of 30+ teams: a voice agent for Toronto renters',
   // The web app's own icon, identical to web/app/icon.svg (fe68335, his)
   mark: '/work/landline/mark.svg',
   facts: [
@@ -934,7 +934,7 @@ const realest: CaseStudyProject = {
   // source: README.md:25 "Built in a day by AAMEL at Agents, Everywhere"
   status: { label: 'Built in a day', kind: 'hackathon' },
   // source: README.md:6-8, 43 ("Realest makes those calls for you")
-  cardLine: 'Calls listing agents so renters don’t have to',
+  cardLine: 'The one-day prototype that Landline grew out of',
   // The product's own icon, byte-identical to web/app/icon.svg (the live page's, commit d2591da)
   mark: '/work/realest/mark.svg',
   facts: [
@@ -1097,7 +1097,7 @@ const graphRag: BriefProject = {
   stack: ['Python', 'FHIR', 'BLAZE', 'LiteLLM', 'OpenAI API', 'pandas'],
   // source: brief, Page copy (body); every sentence is checked in the brief's table under it
   story:
-    'AI agents that answer clinical questions stumble when one health record only points to another, like a prescription pointing to its drug. I built a tool that follows those links for the agent. Then I tested it the strict way: a plan fixed before the main runs, and 1,489 agent runs on a public benchmark. On its own, the tool made no measurable difference. The change that did fits in one sentence. I’m keeping it under wraps until it’s confirmed.',
+    'AI agents that answer clinical questions stumble when one health record only points to another, like a prescription pointing to its drug. I built a tool that follows those links for the agent. Then I tested it under a plan fixed before the main runs, with 1,489 agent runs on a public benchmark. On its own, the tool made no measurable difference. The change that did fits in one sentence. I’m keeping it under wraps until it’s confirmed.',
   // The link from a prescription to its drug that card_teaser.png draws (brief §10), in ink: the card's
   // art and the page's figure (components/work/RecordLinks.tsx). Its record types and field names are
   // FHIR's own (brief §10). The caption is that picture's alt text in the brief, its first sentence.

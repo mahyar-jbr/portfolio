@@ -59,7 +59,7 @@ export const hero = {
     // status tag: in Lucent a green dot means "Available for work", which under his
     // name would read as open-to-work — the opposite of the truth (2026-09-22 review).
     // "Solutions", as on his resume (2026-11-02).
-    { id: 'now', label: 'Now', value: 'AI Solutions Engineer co-op at FGF Brands' },
+    { id: 'now', label: 'Now', value: 'AI Solutions Engineer Co-op at FGF Brands' },
     {
       id: 'studying',
       label: 'Studying',
@@ -111,7 +111,7 @@ export const meta: SiteMeta = {
   // 2026-08-08 it read "Starting September 2026", because he hadn't started and a
   // description cannot run ahead of the facts. He started in September 2026.
   description:
-    'I build AI agent systems and full-stack products. AI Solutions Engineer co-op at FGF Brands.',
+    'I build AI agent systems and full-stack products. AI Solutions Engineer Co-op at FGF Brands.',
   ogImageAlt: 'Mahyar Jaberi, AI Agent & Full-Stack Engineer',
 };
 

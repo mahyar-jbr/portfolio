@@ -24,16 +24,19 @@ export const roles: Role[] = [
     monogram: 'FG',
     logo: { src: '/experience/fgf.png', width: 104, height: 104 },
     current: true,
-    context: 'A one-year co-op term building AI agent systems.',
+    context: 'A 12-month co-op on the AI team, building and shipping features for the company’s internal AI agent platform.',
     // From his LinkedIn, cut to three and stripped of adjectives ("scalable"). The
     // "collaborating with cross-functional teams" line said nothing, so it's out.
     bullets: [
-      'Building a promotion pipeline that moves AI agents between environments without a rebuild, to cut deployment overhead and configuration drift.',
-      'Adding live web search to AI chat agents: the backend services, the frontend integration, source citations, and the testing and validation tooling.',
-      'Working in Python, Azure services and Docker with containerized deployments, and writing the technical docs and architecture guides for onboarding.',
+      // Review polish (2026-11-30): what /coop's Work Portfolio and his resume say, past tense,
+      // with no internal names and no figures.
+      'Took over the platform’s app builder, which builds a working app from a user’s prompt: found its scope and security problems, designed a new architecture and pushed to fix them before it was shared. It is now live for business users.',
+      'Built live web search for the platform’s AI agents on Azure’s Bing-based search, with source citations, within the company’s data rules.',
+      'Measured where one of our agents wasted calls and proposed a change to how it loads its tools and connects to MCP servers: much cheaper and faster on our benchmarks, and adopted by the team.',
+      'Built a pipeline that moves AI agents between environments without a rebuild, to cut deployment overhead and configuration drift.',
     ],
     // React added by Mahyar (2026-09-25): he builds the chat agents' frontend too.
-    stack: ['Python', 'FastAPI', 'React', 'Azure', 'Docker'],
+    stack: ['Python', 'FastAPI', 'React', 'Azure', 'Docker', 'MCP'],
   },
   // Sources: the project's portfolio brief of 2026-11-02, copied to
   // content/sources/GraphRetrieval_PORTFOLIO_BRIEF.md with the results withheld. The same teaser
@@ -96,9 +99,9 @@ export const roles: Role[] = [
     location: 'Toronto, ON (Hybrid)',
     monogram: 'NV',
     logo: { src: '/experience/nova-ventures.png', width: 81, height: 83 },
-    context: 'A goalkeeper analytics platform for competitive soccer teams.',
+    context: 'A goalkeeper analytics platform for competitive football teams.',
     bullets: [
-      'Built backend API endpoints in Python and FastAPI for a goalkeeper analytics platform, exposing per-session performance data to the coaching dashboard.',
+      'Built backend API endpoints in Python and FastAPI that expose per-session performance data to the coaching dashboard.',
       'Built a data pipeline that parsed and cleaned match stats from club PDFs and spreadsheets into structured database tables for analysis.',
       'Built interactive React heatmap components that visualized save patterns across goal zones.',
     ],
@@ -115,10 +118,10 @@ export const roles: Role[] = [
     logo: { src: '/experience/sepantech.jpg', width: 116, height: 116 },
     context: 'A course-management platform for healthcare and physiotherapy professionals.',
     bullets: [
-      'Built core features for a course-management platform used by 500+ healthcare and physiotherapy professionals across Sweden: enrollment, progress tracking and automated certification.',
+      'Built its core features, used by 500+ healthcare and physiotherapy professionals across Sweden: enrollment, progress tracking and automated certification.',
       // LinkedIn says "about thirty percent", so the copy does too.
-      'Designed 6+ MySQL tables in a normalized schema and optimized 12+ queries with composite indexes, cutting average response time by about 30%.',
-      'Built 8+ Node.js API endpoints for authentication, enrollment, progress updates and certificate generation, in an Agile team.',
+      'Designed a normalized MySQL schema and optimized its slowest queries with composite indexes, cutting average response time by about 30%.',
+      'Built Node.js API endpoints for authentication, enrollment, progress updates and certificate generation, in an Agile team.',
     ],
     stack: ['Node.js', 'MySQL'],
   },

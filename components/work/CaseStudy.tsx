@@ -45,6 +45,7 @@ const STATUS_GLYPH: Record<ProjectStatus['kind'], GlyphName> = {
   research: 'flask',
   hackathon: 'timer',
   held: 'lock',
+  paused: 'pause',
 };
 
 /** A glyph for each kind of summary fact, by its label. */

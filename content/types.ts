@@ -145,10 +145,11 @@ export interface TechnicalDecision {
  * research  — a finished study
  * hackathon — built under a hackathon clock
  * held      — underway, with results kept under wraps for now
+ * paused    — started, and set aside for now (MoneyMind, November 2026)
  */
 export interface ProjectStatus {
   label: string;
-  kind: 'live' | 'soon' | 'progress' | 'research' | 'hackathon' | 'held';
+  kind: 'live' | 'soon' | 'progress' | 'research' | 'hackathon' | 'held' | 'paused';
 }
 
 /** A real screenshot of the product. Never a mockup. */
