@@ -19,6 +19,10 @@ import Glyph from './Glyph';
  * portfolio (Mahyar, 2026-11-02). Screen readers hear "(downloads)" unless the
  * link's own label already says so.
  *
+ * A file on this site that is there to read first, the Co-op ePortfolio's
+ * essays, comes with `newTab`: it opens in a new tab, in the browser's own
+ * viewer, exactly as a link to another site does (Mahyar, 2026-11-30).
+ *
  * Everything else (mailto:) stays a plain link in the same tab. TransitionLink
  * hands any off-site href here, so every link on the site follows these rules.
  */
@@ -39,10 +43,12 @@ type Props = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & {
   href: string;
   /** Draws the arrow out after the label. Off where the design has its own (a contact tile's ↗). */
   arrow?: boolean;
+  /** A file on this site to read in the browser's viewer: it opens in a new tab, as another site does. */
+  newTab?: boolean;
 };
 
-export default function LinkOut({ href, arrow = true, children, 'aria-label': label, ...rest }: Props) {
-  if (!isOffsite(href)) {
+export default function LinkOut({ href, arrow = true, newTab = false, children, 'aria-label': label, ...rest }: Props) {
+  if (!isOffsite(href) && !newTab) {
     const file = rest.download !== undefined;
     return (
       <a href={href} aria-label={label} {...rest} {...(file && { target: '_blank', rel: 'noopener' })}>

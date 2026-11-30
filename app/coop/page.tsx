@@ -9,6 +9,7 @@ import {
   type CoopEntry,
   type CoopLabelled,
   type CoopLink,
+  type CoopSteps,
   type CoopText,
 } from '@/content/coop';
 import { identity } from '@/content/site';
@@ -39,11 +40,11 @@ export const metadata: Metadata = {
 
 const { contents, goal, workPortfolio, courseProjects, selfAssessment } = coop;
 
-/** A link in the copy: a file to keep downloads (LinkOut); the rest go through the site's own links. */
+/** A link in the copy: a file to read opens in a new tab (LinkOut); the rest go through the site's own links. */
 function Anchor({ link, children }: { link: Omit<CoopLink, 'label'>; children: ReactNode }) {
-  if (link.download) {
+  if (link.newTab) {
     return (
-      <LinkOut className="lu-link" href={link.href} download={link.download}>
+      <LinkOut className="lu-link" href={link.href} newTab>
         {children}
       </LinkOut>
     );
@@ -69,7 +70,29 @@ function Text({ text }: { text: CoopText }) {
 }
 
 const isLabelled = (line: CoopArtifact['lines'][number]): line is CoopLabelled =>
-  typeof line === 'object' && !Array.isArray(line);
+  typeof line === 'object' && !Array.isArray(line) && 'text' in line;
+
+const isSteps = (line: CoopArtifact['lines'][number]): line is CoopSteps =>
+  typeof line === 'object' && !Array.isArray(line) && 'steps' in line;
+
+/**
+ * A short diagram among a card's lines: the kit's numbered steps (as on a case
+ * study), an ordered list named by its label for screen readers. The numbers
+ * are for the eye; the step names say the order.
+ */
+function Steps({ steps: d }: { steps: CoopSteps }) {
+  return (
+    <ol className="lu-steps coop-steps" aria-label={d.label}>
+      {d.steps.map((s, i) => (
+        <li className="lu-step" key={s.title}>
+          <b aria-hidden="true">{i + 1}</b>
+          <p className="coop-step-title">{s.title}</p>
+          <p>{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 /**
  * An artifact's lines, in order: a line with a label is a paragraph led by
@@ -100,7 +123,10 @@ function Lines({ lines }: { lines: CoopArtifact['lines'] }) {
     run = [];
   };
   for (const line of lines) {
-    if (isLabelled(line)) {
+    if (isSteps(line)) {
+      flush();
+      out.push(<Steps key={out.length} steps={line} />);
+    } else if (isLabelled(line)) {
       flush();
       out.push(
         <p key={out.length}>

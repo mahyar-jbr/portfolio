@@ -1791,8 +1791,8 @@ html:not(.js) .case-clip :is(video, .case-clip-button) {
    is a reading card (the kit's .lu-prose) ending in its competency tags, each
    a kit tag with its reason after it. Last, the footer's link to the page. */
 
-/* the purpose is two sentences where a case study's lede is one: a measure a
-   little wider than the kit's 44ch keeps it four even lines on a laptop */
+/* the purpose is three sentences where a case study's lede is one: a measure
+   a little wider than the kit's 44ch keeps its lines even on a laptop */
 .coop-hero .lu-lede {
   max-width: 50ch;
   text-wrap: pretty;
@@ -1882,6 +1882,35 @@ html:not(.js) .case-clip :is(video, .case-clip-button) {
   height: 5px;
   border-radius: 50%;
   background: var(--ink-secondary);
+}
+
+/* a short diagram among a card's lines (Week 11, the agent proposal): the
+   kit's numbered steps, as on a case study, but on the card's muted ground
+   with no shadow of their own (no cards within a card); three across where
+   the card is wide, one under another where it isn't */
+.coop-steps {
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 1024px) {
+  .coop-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.coop-steps .lu-step {
+  padding: var(--space-4);
+  background: var(--fill-muted);
+  box-shadow: none;
+}
+.lu-case .coop-steps .coop-step-title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 /* the tags: a small label, as over the case study's stack, then each

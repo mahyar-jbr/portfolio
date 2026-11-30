@@ -13,15 +13,19 @@ import { sections } from './site';
  * FGF Brands (no internal platform names, no coworker names), and his student
  * number, phone number, address or birthdate.
  *
- * The About Me essay is his PDF, published as he sent it (public/coop/).
+ * The essays (About Me, My Vision) are his PDFs, published as he sent them
+ * (public/coop/); they open in a new tab, in the browser's own viewer.
  */
 
 /** A link in the copy: an anchor on this page, another page of the site, or a file. */
 export interface CoopLink {
   label: string;
   href: string;
-  /** For a file to keep (the essay): the name it saves as. LinkOut makes it a download. */
-  download?: string;
+  /**
+   * A file to read (an essay's PDF): it opens in a new tab, in the browser's own
+   * viewer, which has its own download button (LinkOut; Week 11, peer feedback).
+   */
+  newTab?: boolean;
 }
 
 /** Words with links among them. */
@@ -39,12 +43,21 @@ export interface CoopTag {
   why: string;
 }
 
+/**
+ * A short diagram of steps among an artifact's lines, in the kit's style (as a
+ * case study's steps are), named for screen readers by `label`.
+ */
+export interface CoopSteps {
+  label: string;
+  steps: { title: string; body: string }[];
+}
+
 /** A piece of evidence: what it is, line by line, and the competencies it shows. */
 export interface CoopArtifact {
   title: string;
   /** Where the title leads: the work's own page, or the file itself. */
   link?: Omit<CoopLink, 'label'>;
-  lines: (CoopText | CoopLabelled)[];
+  lines: (CoopText | CoopLabelled | CoopSteps)[];
   tags: CoopTag[];
 }
 
@@ -68,11 +81,12 @@ export interface CoopEntry {
 const dreams: CoopPortfolio = {
   id: 'dreams-and-goals',
   title: 'Dreams and Goals',
-  intro: 'Where I come from, why I chose computer science, and where I want to go.',
+  intro:
+    'Where I come from, why I chose computer science, and where I want to go. I hoped to learn what kind of engineer I want to become, and why.',
   artifacts: [
     {
       title: 'About Me essay (PDF)',
-      link: { href: '/coop/about-me.pdf', download: 'Mahyar_Jaberi_About_Me.pdf' },
+      link: { href: '/coop/about-me.pdf', newTab: true },
       lines: [
         {
           label: 'Reflection',
@@ -86,7 +100,7 @@ const dreams: CoopPortfolio = {
     },
     {
       title: 'My Vision as an Engineer (PDF)',
-      link: { href: '/coop/my-vision.pdf', download: 'Mahyar_Jaberi_My_Vision.pdf' },
+      link: { href: '/coop/my-vision.pdf', newTab: true },
       lines: [
         {
           label: 'Reflection',
@@ -104,13 +118,18 @@ const dreams: CoopPortfolio = {
 const interests: CoopPortfolio = {
   id: 'interests-and-skills',
   title: 'Interests and Skills',
-  intro: 'My skills assessments and the SMART goals I built from them.',
+  intro:
+    'My skills assessments and the SMART goals I built from them. I hoped to learn where my real gaps are, so my goals would target the right things.',
   artifacts: [
     {
       title: 'Skills assessments (summary)',
+      // Week 11: the learning style line went (Learning style at work covers it), and a Reflection came.
       lines: [
         'My Undergraduate Competencies Self-Assessment ranked three priorities for this year: communication, collaboration and leadership, and initiative and entrepreneurship. Agility and adaptability, critical thinking, curiosity and accessing information are already strengths.',
-        'My learning style is mainly visual, so I plan and explain my work with diagrams.',
+        {
+          label: 'Reflection',
+          text: 'The results showed me that my gaps are not technical: they are about working with people, which matches the weakness in my SWOT of working mostly alone. That is why my SMART goals target exactly these three areas, and why I now give an update in standup every day.',
+        },
       ],
       tags: [{ name: 'Life-Long Learning', why: 'I used the results to decide what to work on next' }],
     },
@@ -141,9 +160,9 @@ const interests: CoopPortfolio = {
         {
           label: 'Progress',
           text: [
-            'AI tool: done early. The app builder I took over is live for business users and now also runs on Databricks Lakebase (see ',
+            'AI tool: done early. The app builder I took over is live for business users, and the apps it builds keep their data in Databricks Lakebase (see ',
             { label: 'Work Portfolio', href: '#work-portfolio' },
-            '). AI finance app: paused for now.',
+            '). AI finance app: paused in November to focus on my co-op. I’ll set new dates if we restart it.',
           ],
         },
         {
@@ -162,12 +181,17 @@ const interests: CoopPortfolio = {
 const values: CoopPortfolio = {
   id: 'values-and-personality',
   title: 'Values and Personality',
-  intro: 'What I value, how I learn, and how I handle emotions at work.',
+  intro:
+    'What I value, how I learn, and how I handle emotions at work. I hoped to learn which values drive my choices and how I act under pressure at work.',
   artifacts: [
     {
       title: 'My values (summary)',
       lines: [
         'My top values are seeing people use what I build, long-term effort, helping people, intellectually stimulating work, creative work and being my own boss. The assessment missed the two that matter most to me: honesty and hard work.',
+        {
+          label: 'Reflection',
+          text: 'Seeing my values written down explained choices I had already made: I built BowlWise because I want to see people use what I make, and I want my own AI company because I want to be my own boss. Adding honesty and hard work myself taught me that an assessment is a starting point, not the whole answer.',
+        },
       ],
       tags: [
         {
@@ -180,6 +204,10 @@ const values: CoopPortfolio = {
       title: 'Learning style at work',
       lines: [
         'I am mainly a visual learner. At work I plan and explain my architecture with diagrams, and reading the team’s code was the fastest way for me to learn a new codebase in my first week.',
+        {
+          label: 'Reflection',
+          text: 'Knowing this shapes how I prepare: I draw a design before I explain it to my team. It supports my communication goal of giving clear updates, and it helps me learn new tools faster.',
+        },
       ],
       tags: [{ name: 'Life-Long Learning', why: 'knowing how I learn best helps me learn new tools faster' }],
     },
@@ -199,7 +227,8 @@ const values: CoopPortfolio = {
 const credentials: CoopPortfolio = {
   id: 'building-credentials',
   title: 'Building Credentials',
-  intro: 'Work I have built and recognition I have earned, at school, at work and on my own.',
+  intro:
+    'Work I have built and recognition I have earned, at school, at work and on my own. I hoped to show that my goals are backed by real work that people use.',
   artifacts: [
     {
       title: 'BowlWise',
@@ -232,10 +261,14 @@ const credentials: CoopPortfolio = {
         // His fix (2026-11-05): no FGF numbers on a public course page.
         'My first technical proposal at work was adopted: a change to how an AI agent uses its tools that made it cheaper and faster on our benchmarks.',
         '3rd of 30+ teams at the Boson AI Higgs Audio Hackathon, and a Georgian Build North finalist.',
+        {
+          label: 'Reflection',
+          text: 'Explaining my work out loud has always been the hardest part for me as a second-language speaker, so this recognition means a lot. It shows me that preparation works: my proposal was adopted because I brought evidence, not opinions, and I want to do the same with my next ones.',
+        },
       ],
       tags: [
         { name: 'Communication Skills', why: 'feedback on how I explain my work' },
-        { name: 'Problem Analysis', why: 'the proposal came from profiling where the agent wasted calls' },
+        { name: 'Problem Analysis', why: 'the proposal came from measuring where the agent wasted calls' },
       ],
     },
   ],
@@ -263,7 +296,7 @@ const workPortfolio = {
     {
       title: 'App builder: from security review to a live tool',
       lines: [
-        'I took over the platform’s app builder, a tool that builds a working app from a user’s prompt. I found scope and security problems, designed a new architecture, wrote up each fix, and pushed to fix them before it was shared. It is now live for business users and also runs on Databricks Lakebase.',
+        'I took over the platform’s app builder, a tool that builds a working app from a user’s prompt. I found scope and security problems, designed a new architecture, wrote up each fix, and pushed to fix them before it was shared. It is now live for business users, and the apps it builds keep their data in Databricks Lakebase, a database inside the company’s data platform.',
         {
           label: 'Reflection',
           text: 'I learned that flagging a problem only helps when it comes with a plan the team can act on. It matters because a tool people rely on has to be safe before it is fast. It is the first AI tool I have taken from a real team problem to something people use, which was my initiative goal.',
@@ -291,14 +324,26 @@ const workPortfolio = {
     {
       title: 'Making an agent cheaper and faster',
       lines: [
-        'I profiled where one of our agents wasted calls: it re-read everything on every turn. My proposal changed how it uses its tools and connects to MCP servers, and on our benchmarks it now runs much cheaper and faster. It was my first technical proposal, and the team adopted it.',
+        // Week 11: in plain language (peer feedback), then the change as three steps.
+        'I measured where one of our agents wasted calls: on every turn, it re-read the full description of every tool it could use, plus the files it had already added and edited. My proposal changed how it loads its tools and connects to MCP servers (the connectors that give an agent its tools), so it repeats far less of that work, and on our benchmarks it now runs much cheaper and faster. It was my first technical proposal, and the team adopted it.',
+        {
+          label: 'The proposal in three steps',
+          steps: [
+            {
+              title: 'Measured',
+              body: 'Every turn, it re-read every tool’s full description and the files it had already added and edited.',
+            },
+            { title: 'Changed', body: 'How it loads its tools and connects to MCP servers.' },
+            { title: 'Result', body: 'Much cheaper and faster on our benchmarks, and adopted by the team.' },
+          ],
+        },
         {
           label: 'Reflection',
           text: 'I learned to bring evidence, not opinions, when I propose a change. It matters because every agent call costs money and energy. It connects to my SMART goal of evidence-backed proposals and to the efficient AI I describe in My Vision.',
         },
       ],
       tags: [
-        { name: 'Problem Analysis', why: 'the proposal came from profiling where the agent wasted calls' },
+        { name: 'Problem Analysis', why: 'the proposal came from measuring where the agent wasted calls' },
         { name: 'Economics and Project Management', why: 'it cut the cost of running the agent' },
       ],
     },
@@ -310,7 +355,7 @@ const workPortfolio = {
 const courseProjects = {
   id: 'course-projects',
   title: 'Course Projects',
-  intro: 'Selected course work, each tagged with the competency it shows.',
+  intro: 'Selected course work, tagged with the competencies it shows.',
   projects: [
     {
       title: 'EECS 4070 Directed Studies: graph retrieval for clinical LLM agents',
@@ -328,21 +373,7 @@ const courseProjects = {
         { name: 'Use of Engineering Tools', why: 'Python, FHIR, LLM agents' },
       ],
     },
-    /* Both pieces of this course's work are evidence above already, so this
-       points to them (no tags of its own: they carry theirs). */
-    {
-      title: 'COOP 2100: About Me and SMART goals',
-      lines: [
-        [
-          'Both are in the goal sections above: the About Me essay in ',
-          { label: dreams.title, href: `#${dreams.id}` },
-          ', and the SMART goals in ',
-          { label: interests.title, href: `#${interests.id}` },
-          '.',
-        ],
-      ],
-      tags: [],
-    },
+    // Week 11: the COOP 2100 pointer went; both papers are tagged in the goal sections.
   ] satisfies CoopArtifact[],
 };
 
@@ -350,8 +381,8 @@ const courseProjects = {
 
 const selfAssessment = {
   id: 'self-assessment',
-  title: 'Self-Assessment',
-  body: 'Where I am strong: taking projects end to end, and adapting fast when priorities change. Where I am still growing: speaking confidently in my second language, raising disagreements with a plan, and slowing down to test before I ship. My initiative goal is already done: the app builder I took over is live. My next step is bringing my next evidence-backed proposal to my team.',
+  title: 'Self-Assessment and Critique',
+  body: 'Where I am strong: taking projects end to end, and adapting fast when priorities change. Where I am still growing: speaking confidently in my second language, raising disagreements with a plan, and slowing down to test before I ship. What I would do differently: push back with a plan. When I doubted a release this term and let it go, it broke for some users the next morning, so next time I will bring a test plan, not just a worry. My initiative goal is already done: the app builder I took over is live. My next step is bringing my next evidence-backed proposal to my team.',
 };
 
 export const coop = {
@@ -362,6 +393,7 @@ export const coop = {
   purpose: [
     'This ePortfolio shows who I am as an emerging AI engineer, the evidence behind my growth during my co-op at FGF Brands, and the goals I am working toward.',
     'It is organized around one goal, Discover Myself, with my co-op work and course projects as proof of what I can build.',
+    'It is written for employers hiring for AI engineering roles.',
   ],
   /**
    * Descriptive and linked. About Me and Career are the home page's sections;
