@@ -42,9 +42,16 @@ export default function EducationList({
   );
 }
 
-/** "Sep 2023 to April 2028 (expected)", or the year it finished. */
+/** A month as the Experience rows write it: three letters ("April 2028" reads "Apr 2028"). */
+const MONTHS: Record<string, string> = {
+  January: 'Jan', February: 'Feb', March: 'Mar', April: 'Apr', June: 'Jun', July: 'Jul',
+  August: 'Aug', September: 'Sep', October: 'Oct', November: 'Nov', December: 'Dec',
+};
+const short = (d: string) => d.replace(/^[A-Z][a-z]+/, (m) => MONTHS[m] ?? m);
+
+/** "Sep 2023 – Apr 2028 (expected)", in the Experience rows' style, or the year it finished. */
 function schoolDates(s: Education): string {
-  if (s.expected) return s.started ? `${s.started} to ${s.expected} (expected)` : `Expected ${s.expected}`;
-  if (s.finished) return s.started ? `${s.started} to ${s.finished}` : s.finished;
+  if (s.expected) return s.started ? `${s.started} – ${short(s.expected)} (expected)` : `Expected ${short(s.expected)}`;
+  if (s.finished) return s.started ? `${s.started} – ${s.finished}` : s.finished;
   return s.started ?? '';
 }

@@ -24,7 +24,7 @@ export default function Experience() {
       aside={
         resume && (
           <Button variant="quiet" href={resume.href} external download={resume.download}>
-            Resume, PDF
+            Resume (PDF)
           </Button>
         )
       }

@@ -90,7 +90,7 @@ const dreams: CoopPortfolio = {
       lines: [
         {
           label: 'Reflection',
-          text: 'In this essay I wrote about growing up in Tehran, moving to Canada for grade 11 with weak English, and building BowlWise after three years at Pet Valu. Writing it next to my SWOT and values results showed me that my real strength is taking projects end to end, and that right now most of my values are about work. My long-term goal is to build my own AI company the way my dad built his, keeping his rules: never lose yourself, keep your work clean, and help people.',
+          text: 'In this essay I wrote about growing up in Tehran, moving to Canada for Grade 11 with weak English, and building BowlWise after three years at Pet Valu. Writing it next to my SWOT and values results showed me that my real strength is taking projects end to end, and that right now most of my values are about work. My long-term goal is to build my own AI company the way my dad built his, keeping his rules: never lose yourself, keep your work clean, and help people.',
         },
       ],
       tags: [
@@ -128,14 +128,14 @@ const interests: CoopPortfolio = {
         'My Undergraduate Competencies Self-Assessment ranked three priorities for this year: communication, collaboration and leadership, and initiative and entrepreneurship. Agility and adaptability, critical thinking, curiosity and accessing information are already strengths.',
         {
           label: 'Reflection',
-          text: 'The results showed me that my gaps are not technical: they are about working with people, which matches the weakness in my SWOT of working mostly alone. That is why my SMART goals target exactly these three areas, and why I now give an update in standup every day.',
+          text: 'The results showed me that my gaps are not technical: they are about working with people, which matches the weakness in my SWOT of working mostly alone. That is why my SMART goals target exactly these three areas.',
         },
       ],
       tags: [{ name: 'Life-Long Learning', why: 'I used the results to decide what to work on next' }],
     },
     // Week 10 (2026-11-23): a Progress line after each goal, and the finance user guide goal dropped.
     {
-      title: 'SMART Personal Development Goals (2026 to 2027), progress as of November 2026',
+      title: 'SMART personal development goals (2026 to 2027), progress as of November 2026',
       lines: [
         {
           label: 'Communication',
@@ -151,11 +151,15 @@ const interests: CoopPortfolio = {
         },
         {
           label: 'Progress',
-          text: 'Proposals: one of three done and adopted so far, a change that made an AI agent cheaper and faster. Coffee chats: done early, three with people outside my team.',
+          text: [
+            'Proposals: one of three done and adopted so far (see ',
+            { label: 'Work Portfolio', href: '#work-portfolio' },
+            '); the other two are due by December 11. Coffee chats: done early, three with people outside my team.',
+          ],
         },
         {
           label: 'Initiative and entrepreneurship',
-          text: 'By August 20, 2027, take one real team problem at FGF Brands to a deployed AI tool that at least one team uses. By February 26, 2027, publicly launch the AI personal finance app I co-founded, then hold 5 user conversations by April 30.',
+          text: 'By August 20, 2027, take one real team problem at FGF Brands to a deployed AI tool that at least one team uses. By February 26, 2027, publicly launch the AI personal finance app I co-founded, then hold five user conversations by April 30, 2027.',
         },
         {
           label: 'Progress',
@@ -167,7 +171,7 @@ const interests: CoopPortfolio = {
         },
         {
           label: 'Reflection',
-          text: 'I set these goals to answer my SWOT weaknesses: English as my second language, working mostly alone, and avoiding areas I don’t know yet. Two are already done early, the coffee chats and the AI tool, and my next step is my next technical proposal.',
+          text: 'I set these goals to answer my SWOT weaknesses: English as my second language, working mostly alone, and avoiding areas I don’t know yet. Two are already done early, the coffee chats and the AI tool, and the two remaining proposals come next.',
         },
       ],
       tags: [
@@ -259,16 +263,16 @@ const credentials: CoopPortfolio = {
       lines: [
         'My manager has told me she is very happy with how I explain and demo my work.',
         // His fix (2026-11-05): no FGF numbers on a public course page.
-        'My first technical proposal at work was adopted: a change to how an AI agent uses its tools that made it cheaper and faster on our benchmarks.',
-        '3rd of 30+ teams at the Boson AI Higgs Audio Hackathon, and a Georgian Build North finalist.',
+        ['My first technical proposal at work was adopted by the team (see ', { label: 'Work Portfolio', href: '#work-portfolio' }, ').'],
+        'My team placed 3rd of 30+ teams at the Boson AI Higgs Audio Hackathon with Landline, and we were Georgian Build North finalists.',
         {
           label: 'Reflection',
-          text: 'Explaining my work out loud has always been the hardest part for me as a second-language speaker, so this recognition means a lot. It shows me that preparation works: my proposal was adopted because I brought evidence, not opinions, and I want to do the same with my next ones.',
+          text: 'Explaining my work out loud has always been the hardest part for me as a second-language speaker, so this recognition means a lot. It shows me that preparation works, and I want to bring the same preparation to my next proposals.',
         },
       ],
       tags: [
         { name: 'Communication Skills', why: 'feedback on how I explain my work' },
-        { name: 'Problem Analysis', why: 'the proposal came from measuring where the agent wasted calls' },
+        { name: 'Individual and Teamwork', why: 'my team’s placings at Boson AI and Georgian Build North' },
       ],
     },
   ],
@@ -308,9 +312,9 @@ const workPortfolio = {
       ],
     },
     {
-      title: 'Web search that keeps company data inside',
+      title: 'Web search within the company’s data rules',
       lines: [
-        'My first big task was adding web search to the platform’s AI agents. I first suggested a model’s built-in web search, but company data has to stay inside the company, so I recommended and built it on Azure’s Bing-based search instead.',
+        'My first big task was adding web search to the platform’s AI agents. I first suggested a model’s built-in web search, but it did not fit the company’s data rules, so I recommended and built it on Azure’s Bing-based search instead.',
         {
           label: 'Reflection',
           text: 'I learned that at a large company, data rules shape the architecture, and a rejected idea can lead to a safer design. It matters because these agents work with company information. It connects to my goal of building AI that people can trust.',
@@ -318,14 +322,14 @@ const workPortfolio = {
       ],
       tags: [
         { name: 'Problem Analysis', why: 'I weighed the options against the company’s data rules' },
-        { name: 'Ethics and Equity', why: 'it keeps company data private' },
+        { name: 'Ethics and Equity', why: 'it respects how the company handles its data' },
       ],
     },
     {
       title: 'Making an agent cheaper and faster',
       lines: [
         // Week 11: in plain language (peer feedback), then the change as three steps.
-        'I measured where one of our agents wasted calls: on every turn, it re-read the full description of every tool it could use, plus the files it had already added and edited. My proposal changed how it loads its tools and connects to MCP servers (the connectors that give an agent its tools), so it repeats far less of that work, and on our benchmarks it now runs much cheaper and faster. It was my first technical proposal, and the team adopted it.',
+        'One of our agents was wasting calls on every turn, so I measured where and proposed a fix. It was my first technical proposal, and the team adopted it.',
         {
           label: 'The proposal in three steps',
           steps: [
@@ -333,8 +337,8 @@ const workPortfolio = {
               title: 'Measured',
               body: 'Every turn, it re-read every tool’s full description and the files it had already added and edited.',
             },
-            { title: 'Changed', body: 'How it loads its tools and connects to MCP servers.' },
-            { title: 'Result', body: 'Much cheaper and faster on our benchmarks, and adopted by the team.' },
+            { title: 'Changed', body: 'How it loads its tools and connects to MCP servers, the connectors that give an agent its tools.' },
+            { title: 'Result', body: 'Much cheaper and faster on our benchmarks.' },
           ],
         },
         {
@@ -358,14 +362,14 @@ const courseProjects = {
   intro: 'Selected course work, tagged with the competencies it shows.',
   projects: [
     {
-      title: 'EECS 4070 Directed Studies: graph retrieval for clinical LLM agents',
+      title: 'EECS 4070 Directed Studies: Graph-Native Retrieval for Clinical LLM Agents',
       link: { href: '/work/graph-rag-fhir' },
       lines: [
         'Research with Prof. Manos Papagelis on how tool-calling LLM agents find information in FHIR health records.',
         {
           label: 'Reflection',
           // His fix (2026-11-05): the results stay under wraps here too, as on the research page.
-          text: 'I built a tool that lets an agent follow the links between a patient’s records, and tested it the strict way: 1,489 agent runs under a test plan fixed before the main runs. The results are under wraps for now. This project pushed me into an area I didn’t know, which my SWOT lists as a weakness, and showed me how much I still have to learn.',
+          text: 'I built a tool that lets an agent follow the links between a patient’s records, and tested it with 1,489 agent runs under a test plan fixed before the main runs. The results are under wraps for now. This project pushed me into an area I didn’t know, which my SWOT lists as a weakness, and showed me how much I still have to learn.',
         },
       ],
       tags: [
@@ -382,7 +386,7 @@ const courseProjects = {
 const selfAssessment = {
   id: 'self-assessment',
   title: 'Self-Assessment and Critique',
-  body: 'Where I am strong: taking projects end to end, and adapting fast when priorities change. Where I am still growing: speaking confidently in my second language, raising disagreements with a plan, and slowing down to test before I ship. What I would do differently: push back with a plan. When I doubted a release this term and let it go, it broke for some users the next morning, so next time I will bring a test plan, not just a worry. My initiative goal is already done: the app builder I took over is live. My next step is bringing my next evidence-backed proposal to my team.',
+  body: 'Where I am strong: taking projects end to end, and adapting fast when priorities change. How I have grown: speaking was always the part I ran away from, and now I give a clear update in standup every day. Where I am still growing: speaking confidently in my second language, raising disagreements with a plan, and slowing down to test before I ship. What I would do differently: push back with a plan. When I doubted a release this term and let it go, it broke for some users the next morning, so next time I will bring a test plan, not just a worry. The AI tool in my initiative goal is already live: the app builder I took over. My next step is bringing my next evidence-backed proposal to my team.',
 };
 
 export const coop = {
@@ -402,8 +406,8 @@ export const coop = {
   contents: {
     label: 'Contents',
     entries: [
-      { label: 'About Me', href: `/#${sections.about.id}`, note: 'who I am and where I’m going' },
-      { label: 'Career', href: `/#${sections.experience.id}`, note: 'experience, education and resume' },
+      { label: 'About Me', href: `/#${sections.about.id}`, note: 'who I am and where I’m going (home page)' },
+      { label: 'Career', href: `/#${sections.experience.id}`, note: 'experience, education and resume (home page)' },
       {
         label: goal.title,
         href: `#${goal.id}`,
