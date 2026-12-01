@@ -124,16 +124,23 @@ const bowlwise: CaseStudyProject = {
       caption: 'Ask BowlWise answering a real question about a sample dog, next to that dog’s results.',
     },
   ],
-  // The card's crop of home.png: x 327-2527, y 150-1800 (2200x1650, exactly 4:3). It drops
-  // the homepage's own nav bar, which sat right where the card's status label goes, and
-  // keeps the whole hero with even margins. Cut with sharp, then stripped to IHDR, IDAT, IEND.
-  // cardFocus: on the wide "Next project" card (16:6) the crop keeps the band with the whole
-  // headline above the caption; the 4:3 cards show the whole cover anyway.
+  // The card's crop of home.png: x 297-2537, y 160-1690, the whole hero with even margins.
+  // It drops the homepage's own nav bar, which sat right where the card's status label goes,
+  // and its stats row, which the caption bar sliced in half. A crop that leaves both out is
+  // too short to be 4:3 at this width, so the page's own background (flat there: its row
+  // 1689, repeated) carries on 150px below it: 2240x1680, exactly 4:3. With the caption as
+  // it sits at 1440 its top edge falls between the score list and the empty ground under
+  // it, and at 390 between the hero's paragraph and the product line, so nothing is cut.
+  // Built with Pillow from pixel data alone, so the PNG holds only IHDR, IDAT, IEND.
+  // cardFocus: on the wide "Next project" card (16:6) the band with the whole headline: the
+  // caption's top edge runs between the headline and the paragraph (and over the top of the
+  // score's 99, which no band that keeps the headline whole can miss), and the strip under
+  // the caption sits on the empty ground between the paragraph and the product line.
   cover: {
     src: '/work/bowlwise/cover.png',
-    width: 2200,
-    height: 1650,
-    cardFocus: '50% 26%',
+    width: 2240,
+    height: 1680,
+    cardFocus: '50% 9.7%',
     alt: 'The BowlWise homepage: a headline, a box for a dog’s name, and an Orijen bag in a score ring reading 99 of 100 for a sample dog named Troy.',
   },
 
@@ -594,6 +601,16 @@ const tacticalDna: CaseStudyProject = {
       caption: 'The deck’s live search: a player’s ten nearest structural neighbours light up.',
     },
   ],
+  // The card's own copy of the passing network, on a margin of white paper (60px at the sides,
+  // 45px top and bottom: 1600x1200, still 4:3), so Víctor Valdés, in the figure's top-right
+  // corner, clears the card's rounded corner and its 3% hover drift. The page keeps the shot.
+  // Built with Pillow from pixel data alone, so the PNG holds only IHDR, IDAT, IEND.
+  cover: {
+    src: '/work/tactical-dna/cover.png',
+    width: 1600,
+    height: 1200,
+    alt: 'Barcelona’s passing network from the 5–0 Clásico: eleven player nodes joined by arrows, with Xavi the largest node, at the centre',
+  },
 
   // source: FR p.1 §1 ("applications in opponent scouting, recruitment"; the central hypothesis)
   oneLiner:
