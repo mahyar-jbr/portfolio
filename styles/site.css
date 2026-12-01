@@ -388,6 +388,35 @@ html:not(.theme-wired) .site-theme {
   border: 0;
 }
 
+/* ---------- A " · " that never ends a line (Footer.tsx, experience/RoleList.tsx) ----------
+   Where a row of items wraps, the dot between two of them must neither hang
+   at the end of a line nor lead the next. The dot in the flow (.site-sep: a
+   no-break space and the dot, glued to the item before it) keeps its place
+   and its width but is never painted. The one painted is drawn just left of
+   the item after it (.site-sep-next), the same glyph in the same place. When
+   that item wraps, it starts its line, so its dot falls outside the row
+   (.site-seps), which clips it, and the dot in the flow ends the line above
+   unseen. A row that doesn't wrap looks exactly as it did. A screen reader
+   hears the dot drawn (the one in the flow is aria-hidden), once; a copy
+   takes the one in the flow. */
+.site-seps {
+  overflow-x: clip;
+}
+.site-sep {
+  color: transparent;
+  forced-color-adjust: none;
+}
+.site-sep-next {
+  position: relative;
+}
+.site-sep-next::before {
+  content: '· ';
+  position: absolute;
+  top: 0;
+  right: 100%;
+  white-space: pre;
+}
+
 /* ---------- Links to other sites (components/lucent/LinkOut.tsx) ----------
    They open in a new tab, and the arrow out after the label says so before
    the click: the contact tile's ↗ at text size, in the secondary ink, nudging
@@ -2847,8 +2876,9 @@ html:not(.js) .case-clip :is(video, .case-clip-button) {
   margin: 0;
 }
 /* each fact stays whole (Footer.tsx), so a narrow screen breaks the line
-   between them, never inside the address or the date */
-.site-footer-facts > span {
+   between them, never inside the address or the date, and the dot between
+   two never ends a line (.site-seps) */
+.site-footer-fact {
   display: inline-block;
 }
 .site-footer-top {

@@ -9,7 +9,9 @@ import TransitionLink from './TransitionLink';
  * calendar day (UTC), so no time zone moves it to the day before.
  *
  * Each fact stays whole on a narrow screen (styles/site.css, "Footer"), so a
- * line breaks between them and never inside the address or the date.
+ * line breaks between them and never inside the address or the date, and the
+ * dot between two never ends a line (styles/site.css, "A · that never ends a
+ * line").
  *
  * Beside Back to top, in its style, is the one link to the Co-op ePortfolio
  * (/coop, his COOP 2100 ePortfolio, 2026-11-05). The two keep together: at the
@@ -43,12 +45,14 @@ export default function Footer({
     <footer className="lu-footer site-footer">
       <div className="lu-page">
         <div className="site-footer-row">
-          <p className="site-footer-facts">
-            <span>
-              © {year} {name} ·
-            </span>{' '}
-            <span>{email} ·</span>{' '}
-            <span>
+          <p className="site-footer-facts site-seps">
+            <span className="site-footer-fact">
+              © {year} {name}
+            </span>
+            <span className="site-sep" aria-hidden="true">{'\u00a0·'}</span>{' '}
+            <span className="site-footer-fact site-sep-next">{email}</span>
+            <span className="site-sep" aria-hidden="true">{'\u00a0·'}</span>{' '}
+            <span className="site-footer-fact site-sep-next">
               Last updated <time dateTime={updated}>{UPDATED.format(new Date(`${updated}T00:00:00Z`))}</time>
             </span>
           </p>
