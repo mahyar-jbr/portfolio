@@ -63,7 +63,7 @@ export const roles: Role[] = [
       'Built a tool that lets an AI agent follow the links between a patient’s FHIR records, like a prescription pointing to its drug.',
       // source: brief, Page copy ("I tested it the strict way: a plan fixed before the main runs, and 1,489
       // agent runs on a public benchmark") and §0: every one of the 1,489 ran under a plan fixed before it ran
-      'Tested it the strict way: 1,489 agent runs on FHIR‑AgentBench, under a test plan fixed before the main runs.',
+      'Tested it with 1,489 agent runs on FHIR‑AgentBench, under a test plan fixed before the main runs.',
       // source: brief, Page copy (status: "Results under wraps"); Mahyar's direction of 2026-11-02, as the
       // brief records it
       'Keeping the results under wraps for now.',
