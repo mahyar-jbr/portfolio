@@ -3041,20 +3041,20 @@ html:not(.js) .wall-open:hover .wall-mat {
   color: var(--ink-secondary);
   white-space: nowrap;
 }
-/* A caption stays one line: where a piece hangs narrow (phones), the medium
-   gives way and the title and year stay; the room's label has it all. */
-@container (max-width: 260px) {
-  .wall-medium {
-    display: none;
-  }
-}
-/* and where the title and year don't both fit (What Remains on a 320px phone,
-   the narrow portraits just above 600px), the year gives way rather than the
-   title: it wraps onto a second line, which the caption doesn't show */
+/* Every caption names the medium and the year, at every width. Where they
+   don't fit beside the title they drop whole onto a line of their own under
+   it, at the left, rather than give way; and on a piece hung narrow (the
+   pairs on a phone, the portraits on a small laptop) they always sit under
+   it, so the two captions of a pair read alike. */
 .wall-piece figcaption {
   flex-wrap: wrap;
-  height: 20px;
-  overflow: hidden;
+  row-gap: 0;
+}
+@container (max-width: 260px) {
+  .wall-piece figcaption {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 /* Hung on the line. Each piece takes a share of its row in proportion to its
