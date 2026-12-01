@@ -1185,6 +1185,25 @@ html.hero-intro .site-hero {
 .lu-card[hidden] {
   display: none;
 }
+/* A name that runs to two lines (Graph-Native Retrieval for Clinical LLM
+   Agents) is balanced over them, rather than leaving its last word alone. */
+.lu-card-title {
+  text-wrap: balance;
+}
+/* In dark, the caption's regular glass over a bright screenshot turns mid
+   grey, and the grey line under the name fell to about 2.2:1 on it. Over a
+   card's art the glass is denser and that line a step lighter, so it holds
+   4.5:1 even over white paper (4.9:1). Light is untouched. */
+:root[data-theme='dark'] .lu-card-caption {
+  --glass-fill-strong: rgba(38, 38, 38, 0.9);
+  --ink-secondary: #adaca9;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .lu-card-caption {
+    --glass-fill-strong: rgba(38, 38, 38, 0.9);
+    --ink-secondary: #adaca9;
+  }
+}
 
 /* Card art that isn't a screenshot: a diagram in ink on the warm grey dot canvas
    (kit: .fh + .graph), or the MoneyMind card's banner loop. */
