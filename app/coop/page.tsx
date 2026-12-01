@@ -13,6 +13,7 @@ import {
   type CoopText,
 } from '@/content/coop';
 import { identity } from '@/content/site';
+import { alt as shareAlt, size as shareSize } from '@/app/opengraph-image';
 
 /**
  * /coop: his COOP 2100 ePortfolio (content/coop.ts), read the way a case
@@ -32,10 +33,18 @@ import { identity } from '@/content/site';
  * off when the browser's jump measured it then. The headings never move.
  */
 
+/* A shared link says whose ePortfolio it is, as the tab does, with the
+   purpose's first sentence and the site's own preview image
+   (app/opengraph-image.tsx). The page's own openGraph and twitter replace the
+   layout's whole, so each names the image again, or a preview would have none. */
+const shareTitle = `${coop.title} · ${identity.fullName}`;
+const shareImage = { url: '/opengraph-image', ...shareSize, alt: shareAlt };
+
 export const metadata: Metadata = {
-  title: `${coop.title} · ${identity.fullName}`,
+  title: shareTitle,
   description: coop.purpose[0],
-  openGraph: { title: coop.title, description: coop.purpose[0] },
+  openGraph: { title: shareTitle, description: coop.purpose[0], images: [shareImage] },
+  twitter: { card: 'summary_large_image', title: shareTitle, description: coop.purpose[0], images: [shareImage] },
 };
 
 const { contents, goal, workPortfolio, courseProjects, selfAssessment } = coop;
@@ -203,6 +212,8 @@ export default function CoopPage() {
     <>
       <section className="case-hero lu-wall coop-hero">
         <div className="lu-page">
+          {/* whose it is, in the kicker the home page's sections use */}
+          <p className="lu-kicker">{identity.fullName}</p>
           <h1>{coop.title}</h1>
           <p className="lu-lede">{coop.purpose.join(' ')}</p>
         </div>
