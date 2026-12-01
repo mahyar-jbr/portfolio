@@ -20,7 +20,17 @@
  * Lines and text take the theme's ink; the boxes are filled with the canvas
  * under them, so the dots stop at their edges. On a card it is aria-hidden
  * (the caption names the project); on the page `label` reads it out.
+ *
+ * On a card the drawing sits inside the card's link, and the link's text is
+ * what a text-only reader, a crawler or a copied link takes as its name, so
+ * there the names are kept out of it too: each is a <text> in the drawing's
+ * <defs>, never drawn in place, shown through a <use> where it sits. The
+ * <defs> is display: none as well, since Chrome still counts a plain <defs>'s
+ * text in the link's innerText; a <use> draws from it all the same. The
+ * page's figure draws its names in place, as text.
  */
+
+import { useId } from 'react';
 
 type Anchor = 'start' | 'middle' | 'end';
 interface Arrangement {
@@ -55,26 +65,68 @@ const ARRANGEMENTS: Record<'stacked' | 'row', Arrangement> = {
 
 const H = 32;
 
-function RecordBox({ box: [x, y, w], name, target }: { box: [number, number, number]; name: string; target?: boolean }) {
+/** Every name in the drawing: the two fields, then the three record types. */
+const NAMES = ['medicationReference', 'subject', 'MedicationRequest', 'Medication', 'Patient'];
+
+/**
+ * A name in the drawing: drawn in place, or on a card (`kept`: the prefix of
+ * the ids its names are kept under in <defs>, see above) shown from there.
+ */
+function Name({
+  kept,
+  className,
+  x,
+  y,
+  anchor,
+  name,
+}: {
+  kept: string | null;
+  className: string;
+  x: number;
+  y: number;
+  anchor: Anchor;
+  name: string;
+}) {
+  if (kept) return <use className={className} href={`#${kept}-${name}`} x={x} y={y} />;
+  return (
+    <text className={className} x={x} y={y} textAnchor={anchor} dominantBaseline="central">
+      {name}
+    </text>
+  );
+}
+
+function RecordBox({
+  box: [x, y, w],
+  name,
+  target,
+  kept,
+}: {
+  box: [number, number, number];
+  name: string;
+  target?: boolean;
+  kept: string | null;
+}) {
   const cls = target ? ' is-target' : '';
   return (
     <>
       <rect className={`rl-box${cls}`} x={x} y={y} width={w} height={H} rx="8" />
-      <text className={`rl-type${cls}`} x={x + w / 2} y={y + H / 2} textAnchor="middle" dominantBaseline="central">
-        {name}
-      </text>
+      <Name kept={kept} className={`rl-type${cls}`} x={x + w / 2} y={y + H / 2} anchor="middle" name={name} />
     </>
   );
 }
 
-function Link({ line, head, at: [x, y, anchor], field }: Arrangement['subject'] & { field: string }) {
+function Link({
+  line,
+  head,
+  at: [x, y, anchor],
+  field,
+  kept,
+}: Arrangement['subject'] & { field: string; kept: string | null }) {
   return (
     <>
       <path className="rl-link" d={line} />
       <path className="rl-head" d={head} />
-      <text className="rl-field" x={x} y={y} textAnchor={anchor} dominantBaseline="central">
-        {field}
-      </text>
+      <Name kept={kept} className="rl-field" x={x} y={y} anchor={anchor} name={field} />
     </>
   );
 }
@@ -89,6 +141,10 @@ export default function RecordLinks({
   className?: string;
 }) {
   const a = ARRANGEMENTS[layout];
+  const id = useId();
+  const kept = label ? null : `rl${id.replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  /* a field's name sits as its arrangement says; a record type's is centred in its box */
+  const anchors: Record<string, Anchor> = { medicationReference: a.reference.at[2], subject: a.subject.at[2] };
   return (
     <svg
       className={['rl', `rl-${layout}`, className].filter(Boolean).join(' ')}
@@ -96,13 +152,22 @@ export default function RecordLinks({
       fill="none"
       {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
     >
-      <Link {...a.reference} field="medicationReference" />
-      <RecordBox box={a.request} name="MedicationRequest" />
-      <RecordBox box={a.medication} name="Medication" target />
+      {kept && (
+        <defs style={{ display: 'none' }}>
+          {NAMES.map((name) => (
+            <text key={name} id={`${kept}-${name}`} textAnchor={anchors[name] ?? 'middle'} dominantBaseline="central">
+              {name}
+            </text>
+          ))}
+        </defs>
+      )}
+      <Link {...a.reference} field="medicationReference" kept={kept} />
+      <RecordBox box={a.request} name="MedicationRequest" kept={kept} />
+      <RecordBox box={a.medication} name="Medication" target kept={kept} />
       {/* the patient's half: on a narrow card, the part that gives way */}
       <g className="rl-patient">
-        <Link {...a.subject} field="subject" />
-        <RecordBox box={a.patient} name="Patient" />
+        <Link {...a.subject} field="subject" kept={kept} />
+        <RecordBox box={a.patient} name="Patient" kept={kept} />
       </g>
     </svg>
   );
