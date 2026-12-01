@@ -7,8 +7,9 @@ import RecordLinks from './RecordLinks';
  * What fills a project card. The kit's rule: real screenshots where they exist,
  * cropped from the top (the kit's cover crop keeps the top of shots[0]), or a
  * crop made for the card (`cover`): of the product, where the shots are whole
- * app windows that would read as nothing at card size, or of shots[0] itself;
- * otherwise a diagram of the idea rather than a stock picture. The one card with
+ * app windows that would read as nothing at card size, or of shots[0] itself,
+ * or shots[0] on a margin of paper where its edge would meet the card's
+ * rounded corner; otherwise a diagram of the idea rather than a stock picture. The one card with
  * nothing to show, MoneyMind, loops its face instead, the gator at his desk,
  * because Mahyar chose to show him (2026-09-23); its screenshots and details
  * stay off until launch.
@@ -27,8 +28,9 @@ export function cardArtClass(project: Project): string | undefined {
 }
 
 export default function CardArt({ project, priority }: { project: Project; priority?: boolean }) {
-  /* a crop made for the card when the project has one (BowlWise, Palimpsest), else its first
-     shot; `cardFocus` moves the crop where the top would cut something (Landline) */
+  /* a cover made for the card when the project has one (BowlWise's and Palimpsest's crops,
+     Tactical DNA's figure on a paper margin), else its first shot; `cardFocus` moves the crop
+     where the top would cut something (Landline) */
   const shot = project.page === 'case-study' ? (project.cover ?? project.shots?.[0]) : undefined;
   if (shot) {
     return (
