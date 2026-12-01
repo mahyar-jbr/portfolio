@@ -166,8 +166,7 @@ export default function Wall({ pieces, series }: { pieces: ArtPiece[]; series: S
               <figcaption>
                 <b>{p.title}</b>
                 <span>
-                  <span className="wall-medium">{p.medium} · </span>
-                  {p.year}
+                  {p.medium} · {p.year}
                 </span>
               </figcaption>
             </figure>
@@ -214,7 +213,7 @@ export default function Wall({ pieces, series }: { pieces: ArtPiece[]; series: S
         <figcaption>
           <b>{series.title}</b>
           <span>
-            {n} panels<span className="wall-medium"> · {series.medium}</span> · {series.year}
+            {n} panels · {series.medium} · {series.year}
           </span>
         </figcaption>
       </figure>
