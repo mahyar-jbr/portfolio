@@ -22,7 +22,8 @@ export default function RoleList({ id, roles }: { id: string; roles: Role[] }) {
         {roles.map((r) => {
           const slug = `xp-${r.company.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
           /* the organisation leads its line in ink; after the first " · " comes
-             where it is, or, for the lab, whose it is */
+             where it is, or, for the lab, whose it is. Where the line wraps, the
+             dot never ends it (styles/site.css, "A · that never ends a line"). */
           const org = r.subline ?? `${r.company} · ${r.location}`;
           const cut = org.indexOf(' · ');
           return (
@@ -33,14 +34,14 @@ export default function RoleList({ id, roles }: { id: string; roles: Role[] }) {
                   <h3 className="xp-role" id={slug}>
                     {r.title}
                   </h3>
-                  <p className="xp-org">
+                  <p className="xp-org site-seps">
                     {cut < 0 ? (
                       <span className="xp-co">{org}</span>
                     ) : (
                       <>
                         <span className="xp-co">{org.slice(0, cut)}</span>
-                        {' · '}
-                        <span className="xp-at">{org.slice(cut + 3)}</span>
+                        <span className="site-sep" aria-hidden="true">{'\u00a0·'}</span>{' '}
+                        <span className="xp-at site-sep-next">{org.slice(cut + 3)}</span>
                       </>
                     )}
                   </p>
