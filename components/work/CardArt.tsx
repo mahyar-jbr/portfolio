@@ -45,5 +45,7 @@ export default function CardArt({ project, priority }: { project: Project; prior
     );
   }
   if (project.page === 'none') return project.video ? <LoopVideo video={project.video} /> : null;
+  /* no label: inside the card's link the drawing is hidden from screen readers, and its names
+     stay out of the link's text (RecordLinks), so the link is named by the caption alone */
   return project.slug === 'graph-rag-fhir' ? <RecordLinks layout="row" className="art-diagram" /> : null;
 }
