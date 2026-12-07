@@ -1875,6 +1875,11 @@ html:not(.js) .case-clip :is(video, .case-clip-button) {
 .coop-note {
   color: var(--ink-secondary);
 }
+/* the note under the contents (Week 12): its muted style, a step below the list */
+.lu-case .coop-contents-note {
+  margin: var(--space-5) 0 0;
+  max-width: 64ch;
+}
 
 /* a portfolio: its name and what it holds, then its evidence */
 .coop-portfolio {

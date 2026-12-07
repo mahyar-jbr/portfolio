@@ -135,7 +135,7 @@ const interests: CoopPortfolio = {
     },
     // Week 10 (2026-11-23): a Progress line after each goal, and the finance user guide goal dropped.
     {
-      title: 'SMART personal development goals (2026 to 2027), progress as of November 2026',
+      title: 'SMART personal development goals (2026 to 2027), progress as of December 2026',
       lines: [
         {
           label: 'Communication',
@@ -152,9 +152,9 @@ const interests: CoopPortfolio = {
         {
           label: 'Progress',
           text: [
-            'Proposals: one of three done and adopted so far (see ',
+            'Proposals: done early, all three brought to my team before the December 11 deadline, and the first was adopted (see ',
             { label: 'Work Portfolio', href: '#work-portfolio' },
-            '); the other two are due by December 11. Coffee chats: done early, three with people outside my team.',
+            '). Coffee chats: done early, three with people outside my team.',
           ],
         },
         {
@@ -171,7 +171,7 @@ const interests: CoopPortfolio = {
         },
         {
           label: 'Reflection',
-          text: 'I set these goals to answer my SWOT weaknesses: English as my second language, working mostly alone, and avoiding areas I don’t know yet. Two are already done early, the coffee chats and the AI tool, and the two remaining proposals come next.',
+          text: 'I set these goals to answer my SWOT weaknesses: English as my second language, working mostly alone, and avoiding areas I don’t know yet. Three are already done early: the proposals, the coffee chats and the AI tool.',
         },
       ],
       tags: [
@@ -248,6 +248,10 @@ const credentials: CoopPortfolio = {
         {
           label: 'Reflection',
           text: 'Customers kept asking me what to feed dogs with allergies, so I built a tool that answers honestly for each dog. It puts three of my values into practice: a product I can see, long-term effort, and helping people. People doubted it, but I kept going until it was live in stores.',
+        },
+        {
+          label: 'What I would do differently',
+          text: 'Start smaller. Next time I would put a simple version in stores sooner and add features based on what customers actually use.',
         },
       ],
       tags: [
@@ -345,6 +349,10 @@ const workPortfolio = {
           label: 'Reflection',
           text: 'I learned to bring evidence, not opinions, when I propose a change. It matters because every agent call costs money and energy. It connects to my SMART goal of evidence-backed proposals and to the efficient AI I describe in My Vision.',
         },
+        {
+          label: 'What I would do differently',
+          text: 'Write it up first. Next time I would share a short written proposal with my evidence before changing any code, so the team can shape it early.',
+        },
       ],
       tags: [
         { name: 'Problem Analysis', why: 'the proposal came from measuring where the agent wasted calls' },
@@ -386,7 +394,7 @@ const courseProjects = {
 const selfAssessment = {
   id: 'self-assessment',
   title: 'Self-Assessment and Critique',
-  body: 'Where I am strong: taking projects end to end, and adapting fast when priorities change. How I have grown: speaking was always the part I ran away from, and now I give a clear update in standup every day. Where I am still growing: speaking confidently in my second language, raising disagreements with a plan, and slowing down to test before I ship. What I would do differently: push back with a plan. When I doubted a release this term and let it go, it broke for some users the next morning, so next time I will bring a test plan, not just a worry. The AI tool in my initiative goal is already live: the app builder I took over. My next step is bringing my next evidence-backed proposal to my team.',
+  body: 'Where I am strong: taking projects end to end, and adapting fast when priorities change. How I have grown: speaking was always the part I ran away from, and now I give a clear update in standup every day. Where I am still growing: speaking confidently in my second language, raising disagreements with a plan, and slowing down to test before I ship. What I would do differently: push back with a plan. When I doubted a release this term and let it go, it broke for some users the next morning, so next time I will bring a test plan, not just a worry. The AI tool in my initiative goal is already live: the app builder I took over. My next step is following my two newest proposals through to a decision.',
 };
 
 export const coop = {
@@ -405,6 +413,8 @@ export const coop = {
    */
   contents: {
     label: 'Contents',
+    /** Under the list, muted like the entries' notes (Week 12). */
+    note: 'Reflections are attached to every artifact, each with the competencies it shows and why.',
     entries: [
       { label: 'About Me', href: `/#${sections.about.id}`, note: 'who I am and where I’m going (home page)' },
       { label: 'Career', href: `/#${sections.experience.id}`, note: 'experience, education and resume (home page)' },

@@ -224,9 +224,12 @@ export default function CoopPage() {
           <div className="lu-title-sm" aria-hidden="true">
             {contents.label}
           </div>
-          <nav aria-label={contents.label}>
-            <Entries entries={contents.entries} />
-          </nav>
+          <div>
+            <nav aria-label={contents.label}>
+              <Entries entries={contents.entries} />
+            </nav>
+            <p className="coop-note coop-contents-note">{contents.note}</p>
+          </div>
         </section>
 
         <section>
