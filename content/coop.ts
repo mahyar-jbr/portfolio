@@ -55,6 +55,8 @@ export interface CoopSteps {
 /** A piece of evidence: what it is, line by line, and the competencies it shows. */
 export interface CoopArtifact {
   title: string;
+  /** A video shown under the title: a privacy-enhanced YouTube embed, and a plain link to watch it on YouTube. */
+  video?: { src: string; title: string; watch: string };
   /** Where the title leads: the work's own page, or the file itself. */
   link?: Omit<CoopLink, 'label'>;
   lines: (CoopText | CoopLabelled | CoopSteps)[];
@@ -247,7 +249,7 @@ const credentials: CoopPortfolio = {
         },
         {
           label: 'Reflection',
-          text: 'Customers kept asking me what to feed dogs with allergies, so I built a tool that answers honestly for each dog. It puts three of my values into practice: a product I can see, long-term effort, and helping people. People doubted it, but I kept going until it was live in stores.',
+          text: 'Customers kept asking me what to feed dogs with allergies, so I built a tool that answers honestly for each dog. It puts three of my values into practice: a product I can see, long-term effort, and helping people. People doubted it, but I kept going until it was live in stores. It also connects to my initiative and entrepreneurship goal: taking a real problem all the way to something people use.',
         },
         {
           label: 'What I would do differently',
@@ -366,8 +368,8 @@ const workPortfolio = {
 
 const courseProjects = {
   id: 'course-projects',
-  title: 'Course Projects',
-  intro: 'Selected course work, tagged with the competencies it shows.',
+  title: 'Projects',
+  intro: 'Course and personal projects, each tagged with the competencies it shows.',
   projects: [
     {
       title: 'EECS 4070 Directed Studies: Graph-Native Retrieval for Clinical LLM Agents',
@@ -386,7 +388,40 @@ const courseProjects = {
       ],
     },
     // Week 11: the COOP 2100 pointer went; both papers are tagged in the goal sections.
+    {
+      title: 'Landline',
+      link: { href: '/work/landline' },
+      lines: [
+        'A voice agent for Toronto renters: the renter talks to it, a live map re-ranks listings, and it phones the listing agents and texts back what they said. My role: the web app, the Expo mobile app and the read API, on a team of three. We placed 3rd of 30+ teams at the Boson AI Higgs Audio Hackathon and were Georgian Build North finalists.',
+        {
+          label: 'Reflection',
+          text: 'Landline grew out of Realest, an earlier hackathon project my team couldn’t finish because we planned badly. This time our planning and teamwork went much better: I owned the web app, the mobile app and the read API, and we placed 3rd. I learned that on a team, a clear plan matters as much as the code, and it connects to my collaboration and leadership goal.',
+        },
+      ],
+      tags: [
+        { name: 'Individual and Teamwork', why: 'a team of three with a clear split of the work' },
+        { name: 'Use of Engineering Tools', why: 'Next.js for the web app, Expo for the mobile app, FastAPI for the API' },
+      ],
+    },
   ] satisfies CoopArtifact[],
+};
+
+/* ---------- Why Me (final, 2026-12-13) ---------- */
+
+const whyMe: CoopArtifact = {
+  title: 'Why Me? (2-minute video)',
+  video: {
+    src: 'https://www.youtube-nocookie.com/embed/HhCoBrS1V8s',
+    title: 'Why Me? A two-minute video by Mahyar Jaberi',
+    watch: 'https://youtu.be/HhCoBrS1V8s',
+  },
+  lines: [
+    {
+      label: 'Reflection',
+      text: 'Talking to a camera has always been the hardest thing for me, so this video was practice as much as a pitch. I kept the story to three parts: BowlWise, my co-op, and where I’m headed. It connects to my communication goal, because explaining my work out loud is the skill I’m building at work too.',
+    },
+  ],
+  tags: [{ name: 'Communication Skills', why: 'a two-minute pitch written for an employer' }],
 };
 
 /* ---------- Self-Assessment ---------- */
@@ -426,10 +461,26 @@ export const coop = {
       { label: workPortfolio.title, href: `#${workPortfolio.id}` },
       { label: courseProjects.title, href: `#${courseProjects.id}` },
       { label: selfAssessment.title, href: `#${selfAssessment.id}` },
+      { label: 'Contact', href: `/#${sections.contact.id}`, note: 'LinkedIn, GitHub, email and resume (home page)' },
     ] satisfies CoopEntry[],
   },
   /** Over each artifact's competency tags. */
   tagsLabel: 'Tags',
+  /** The video under the purpose. */
+  whyMe,
+  /**
+   * The header menu on this page only (NavBar, through app/layout.tsx); every other page
+   * keeps the site's. The resume opens in a new tab, as the essays do.
+   */
+  menu: [
+    { label: 'About Me', href: `/#${sections.about.id}` },
+    { label: 'Career', href: `/#${sections.experience.id}` },
+    { label: 'Goals', href: `#${goal.id}` },
+    { label: 'Work Portfolio', href: '#work-portfolio' },
+    { label: 'Projects', href: '#course-projects' },
+    { label: 'Contact', href: `/#${sections.contact.id}` },
+    { label: 'Resume', href: '/resume.pdf', newTab: true },
+  ],
   goal,
   workPortfolio,
   courseProjects,

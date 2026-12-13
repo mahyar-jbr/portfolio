@@ -7,6 +7,7 @@ import NavBar from '@/components/lucent/NavBar';
 import ThemeToggle from '@/components/lucent/ThemeToggle';
 import Footer from '@/components/lucent/Footer';
 import LucentRuntime from '@/components/lucent/Runtime';
+import { coop } from '@/content/coop';
 import { identity, lastUpdated, meta, sections } from '@/content/site';
 
 /* Sourced from content/site.ts rather than hardcoded. These strings were previously
@@ -102,7 +103,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="site-skip" href="#main">
           Skip to content
         </a>
-        <NavBar brand={identity.fullName.split(' ')[0]} items={navItems} />
+        <NavBar brand={identity.fullName.split(' ')[0]} items={navItems} pageMenus={{ [coop.href]: coop.menu }} />
         <ThemeToggle />
         <main id="main">{children}</main>
         <Footer name={identity.fullName} year={new Date().getFullYear()} email={identity.email} updated={lastUpdated} />

@@ -151,10 +151,30 @@ function Lines({ lines }: { lines: CoopArtifact['lines'] }) {
 }
 
 /** The evidence, as a reading card: its title (a link where the work has a page or a file), its lines, then its tags. */
-function Artifact({ artifact: a, heading: H }: { artifact: CoopArtifact; heading: 'h3' | 'h4' }) {
+function Artifact({ artifact: a, heading: H }: { artifact: CoopArtifact; heading: 'h2' | 'h3' | 'h4' }) {
   return (
     <article className="lu-prose coop-artifact" data-reveal="">
       <H className="coop-artifact-title">{a.link ? <Anchor link={a.link}>{a.title}</Anchor> : a.title}</H>
+      {a.video && (
+        <>
+          {/* 16:9, privacy-enhanced (youtube-nocookie), and loaded only near the view */}
+          <div className="coop-video">
+            <iframe
+              src={a.video.src}
+              title={a.video.title}
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+          <p className="coop-video-link">
+            <LinkOut className="lu-link" href={a.video.watch}>
+              Watch on YouTube
+            </LinkOut>
+          </p>
+        </>
+      )}
       <Lines lines={a.lines} />
       {a.tags.length > 0 && (
         <div className="coop-tags">
@@ -216,6 +236,9 @@ export default function CoopPage() {
           <p className="lu-kicker">{identity.fullName}</p>
           <h1>{coop.title}</h1>
           <p className="lu-lede">{coop.purpose.join(' ')}</p>
+          <div className="coop-artifacts coop-intro-video">
+            <Artifact artifact={coop.whyMe} heading="h2" />
+          </div>
         </div>
       </section>
       <div className="lu-page lu-case coop">

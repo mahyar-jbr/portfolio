@@ -1875,6 +1875,55 @@ html:not(.js) .case-clip :is(video, .case-clip-button) {
 .coop-note {
   color: var(--ink-secondary);
 }
+/* The video under the purpose (final, 2026-12-13): a card like the others,
+   a step below the purpose; its frame 16:9 with the shots' corners */
+.coop-hero .coop-intro-video {
+  margin-top: var(--space-7);
+}
+.coop-video {
+  aspect-ratio: 16 / 9;
+  margin: 0 0 var(--space-3);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--fill-muted);
+}
+.coop-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.lu-case .coop-video-link,
+.coop-video-link {
+  margin: 0 0 var(--space-4);
+}
+
+/* The page's own menu (NavBar pageMenus): the site's items stay in the capsule
+   for the lens, hidden. Where the seven items can't fit (phones), the capsule
+   scrolls sideways, with the name kept at its start as the way home. */
+.site-nav .lu-nav-item.is-off {
+  display: none;
+}
+@media (max-width: 760px) {
+  .site-nav .lu-nav[data-page-menu] {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .site-nav .lu-nav[data-page-menu]::-webkit-scrollbar {
+    display: none;
+  }
+  .site-nav .lu-nav[data-page-menu] > * {
+    flex: none;
+  }
+}
+@media (max-width: 560px) {
+  .site-nav .lu-nav[data-page-menu] .lu-nav-brand {
+    display: block;
+  }
+}
+
 /* the note under the contents (Week 12): its muted style, a step below the list */
 .lu-case .coop-contents-note {
   margin: var(--space-5) 0 0;
